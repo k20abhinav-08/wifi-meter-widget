@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WiFi Meter Widget — Interactive Visual Demo</title>
+  <meta name="description" content="Interactive browser demo of wifi-meter-widget: an analog VU-inspired circular desktop network-activity gauge built with PySide6 and psutil.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">wifi-meter-widget</span>
+        <span class="brand-badge">Visual Demo</span>
+      </div>
+      <nav class="topbar-links" aria-label="Page navigation">
+        <a href="#demo">Live Gauge</a>
+        <a href="#specs">Specs &amp; Math</a>
+        <a href="#desktop">Run Desktop App</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">PySide6 + psutil Desktop Gadget • Interactive Web Preview</p>
+        <h1>Circular Network Activity Gauge</h1>
+        <p class="hero-lead">
+          A faithful interactive visual simulation of <code>wifi_meter.py</code>.
+          Drag the floating frameless widget around the desktop stage, switch network
+          traffic presets, or drive Download &amp; Upload speeds manually to observe the
+          60&nbsp;fps easing, flowing conical electricity glow, and 80% utilization cap.
+        </p>
+      </div>
+    </section>
+
+    <section id="demo" class="workspace-grid">
+      <!-- Left: Interactive Desktop Stage with Draggable Widget -->
+      <div class="stage-card">
+        <div class="stage-toolbar">
+          <div class="stage-title">
+            <span class="dot-indicator" id="widgetStatusDot"></span>
+            <span>Desktop Preview Stage</span>
+            <span class="stage-hint">Drag widget • Double-click or right-click to close</span>
+          </div>
+          <div class="stage-actions">
+            <div class="backdrop-pills" role="group" aria-label="Stage backdrop">
+              <button type="button" class="pill-btn active" data-backdrop="desktop">Desktop</button>
+              <button type="button" class="pill-btn" data-backdrop="grid">Blueprint</button>
+              <button type="button" class="pill-btn" data-backdrop="studio">Pure Dark</button>
+            </div>
+            <button type="button" class="ghost-btn" id="resetPosBtn" title="Center widget in stage">Center</button>
+          </div>
+        </div>
+
+        <div class="desktop-stage" id="desktopStage" data-backdrop="desktop">
+          <!-- Subtle simulated desktop icons in background for frameless transparency context -->
+          <div class="desktop-wallpaper-glow" aria-hidden="true"></div>
+          <div class="mock-desktop-icons" aria-hidden="true">
+            <div class="mock-icon">
+              <span class="mock-icon-box"></span>
+              <span>Network</span>
+            </div>
+            <div class="mock-icon">
+              <span class="mock-icon-box"></span>
+              <span>Terminal</span>
+            </div>
+            <div class="mock-icon">
+              <span class="mock-icon-box"></span>
+              <span>Monitor</span>
+            </div>
+          </div>
+
+          <!-- The Floating Frameless Widget -->
+          <div
+            class="widget-shell"
+            id="widgetShell"
+            role="region"
+            aria-label="WiFi Meter Widget Canvas"
+            tabindex="0"
+          >
+            <canvas id="meterCanvas" width="420" height="420"></canvas>
+          </div>
+
+          <!-- Closed Overlay (triggered on double-click or right-click like wifi_meter.py) -->
+          <div class="closed-overlay" id="closedOverlay" hidden>
+            <div class="closed-card">
+              <p class="closed-title">Widget Closed</p>
+              <p class="closed-desc">
+                In <code>wifi_meter.py</code>, double-clicking or right-clicking closes the frameless gadget.
+              </p>
+              <button type="button" class="primary-btn" id="relaunchBtn">Relaunch Widget</button>
+            </div>
+          </div>
+
+          <div class="stage-footer-note">
+            <span>Simulated <code>psutil</code> polling: <strong>200 ms</strong></span>
+            <span>Render loop: <strong>60 fps</strong></span>
+            <span>Scale: <strong>0–70 Mbps</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Controls & Live Telemetry Inspector -->
+      <aside class="control-panel">
+        <div class="panel-section">
+          <div class="section-header">
+            <h2>Traffic Scenarios</h2>
+            <button type="button" class="burst-btn" id="burstBtn">⚡ Trigger Burst</button>
+          </div>
+          <div class="preset-grid" id="presetGrid">
+            <button type="button" class="preset-btn active" data-preset="realistic">
+              <span class="preset-name">Live Realistic</span>
+              <span class="preset-sub">Organic waves &amp; spikes</span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="offline">
+              <span class="preset-name">Offline</span>
+              <span class="preset-sub">0.0 / 0.0 Mbps</span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="idle">
+              <span class="preset-name">Idle Browsing</span>
+              <span class="preset-sub">~6 DL / ~2 UL Mbps</span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="good">
+              <span class="preset-name">HD Stream / Call</span>
+              <span class="preset-sub">~34 DL / ~18 UL Mbps</span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="heavy">
+              <span class="preset-name">Heavy Saturation</span>
+              <span class="preset-sub">~66 DL / ~58 UL Mbps</span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="manual">
+              <span class="preset-name">Manual Sliders</span>
+              <span class="preset-sub">Direct Mbps control</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <div class="section-header">
+            <h2>Throughput Controls</h2>
+            <span class="mode-tag" id="modeTag">SIMULATED (200ms)</span>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <label for="dlSlider" class="dl-label">↓ Download Target (Outer Ring)</label>
+              <span class="slider-value" id="dlTargetVal">0.0 Mbps</span>
+            </div>
+            <input type="range" id="dlSlider" class="slider slider-dl" min="0" max="85" step="0.5" value="24">
+            <div class="slider-scale">
+              <span>0</span><span>17.5</span><span>35</span><span>52.5</span><span>70 Mbps (cap)</span><span>85</span>
+            </div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <label for="ulSlider" class="ul-label">↑ Upload Target (Middle Ring)</label>
+              <span class="slider-value" id="ulTargetVal">0.0 Mbps</span>
+            </div>
+            <input type="range" id="ulSlider" class="slider slider-ul" min="0" max="85" step="0.5" value="12">
+            <div class="slider-scale">
+              <span>0</span><span>17.5</span><span>35</span><span>52.5</span><span>70 Mbps (cap)</span><span>85</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-section telemetry-section">
+          <div class="section-header">
+            <h2>Live Widget Telemetry</h2>
+            <span class="status-pill" id="telemetryStatus">IDLE</span>
+          </div>
+
+          <div class="telemetry-grid">
+            <div class="telemetry-item">
+              <span class="t-label">Eased Download</span>
+              <span class="t-val dl-text" id="telDlDisplay">0.0 Mbps</span>
+              <span class="t-sub" id="telDlPct">0% of 70 Mbps ring</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="t-label">Eased Upload</span>
+              <span class="t-val ul-text" id="telUlDisplay">0.0 Mbps</span>
+              <span class="t-sub" id="telUlPct">0% of 70 Mbps ring</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="t-label">Utilization (80% Cap)</span>
+              <span class="t-val" id="telUtil">0%</span>
+              <span class="t-sub" id="telUtilFormula">min(80, (0.00 + 0.00)/2 × 100)</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="t-label">Glow Phase</span>
+              <span class="t-val" id="telPhase">0°</span>
+              <span class="t-sub">5-band conical @ 90°/s</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Architecture & Spec Breakdown -->
+    <section id="specs" class="info-grid">
+      <article class="info-card">
+        <h3>Concentric Layer Spec</h3>
+        <ul class="spec-list">
+          <li>
+            <span class="swatch swatch-dl"></span>
+            <div>
+              <strong>Outer Ring — Download</strong>
+              <p>Blue (<code>rgb(60, 170, 255)</code>), 270° clockwise sweep from 7:30 to 4:30, 0–70 Mbps scale.</p>
+            </div>
+          </li>
+          <li>
+            <span class="swatch swatch-ul"></span>
+            <div>
+              <strong>Middle Ring — Upload</strong>
+              <p>Green (<code>rgb(90, 220, 120)</code>), concentric inside download ring, 0–70 Mbps scale.</p>
+            </div>
+          </li>
+          <li>
+            <span class="swatch swatch-center"></span>
+            <div>
+              <strong>Center Disc — Utilization &amp; Status</strong>
+              <p>Combined average of ring fractions capped at <strong>80%</strong>, with status thresholds: <code>OFFLINE</code>, <code>IDLE (&lt;30%)</code>, <code>GOOD (&lt;70%)</code>, <code>HEAVY (≥70%)</code>.</p>
+            </div>
+          </li>
+        </ul>
+      </article>
+
+      <article class="info-card">
+        <h3>Animation &amp; Sampling Model</h3>
+        <div class="kv-table">
+          <div class="kv-row"><span>Canvas Size</span><code>420 × 420 px</code></div>
+          <div class="kv-row"><span>Arc Sweep</span><code>START 225° • SPAN -270°</code></div>
+          <div class="kv-row"><span>Network Poll</span><code>200 ms (psutil delta)</code></div>
+          <div class="kv-row"><span>Render Loop</span><code>16 ms (~60 fps)</code></div>
+          <div class="kv-row"><span>Easing Factor</span><code>lerp(..., 0.15)</code></div>
+          <div class="kv-row"><span>Electricity Glow</span><code>5-band conical @ 90°/s</code></div>
+        </div>
+      </article>
+
+      <article class="info-card" id="desktop">
+        <h3>Run the Real Desktop Widget</h3>
+        <p class="card-p">
+          Because browsers cannot access OS-level network byte counters via <code>psutil.net_io_counters()</code>,
+          this GitHub Pages demo runs an interactive Canvas simulation. To monitor live system traffic on Windows:
+        </p>
+        <pre class="code-block"><code>pip install -r requirements.txt
+python wifi_meter.py</code></pre>
+        <p class="card-p muted">
+          Left-click &amp; drag anywhere on the circular gadget to move it; right-click or double-click to close.
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>wifi-meter-widget • Static Visual Demo in <code>docs/</code></span>
+      <span>Built to mirror <code>wifi_meter.py</code> geometry, colors, easing, and thresholds</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
