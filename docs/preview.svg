@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="WiFi Meter Widget Interactive Demo Preview">
+  <defs>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="55%" stop-color="#090d16"/>
+      <stop offset="100%" stop-color="#0d1522"/>
+    </linearGradient>
+    <radialGradient id="glowBlue" cx="28%" cy="35%" r="45%">
+      <stop offset="0%" stop-color="#3caaff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#3caaff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowGreen" cx="72%" cy="75%" r="45%">
+      <stop offset="0%" stop-color="#5adc78" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#5adc78" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="centerDisc" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#191b20" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#0a0b0e" stop-opacity="0.94"/>
+    </radialGradient>
+    <linearGradient id="dlFlow" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1d6fa8"/>
+      <stop offset="45%" stop-color="#69c6ff"/>
+      <stop offset="100%" stop-color="#3caaff"/>
+    </linearGradient>
+    <linearGradient id="ulFlow" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2c8f4b"/>
+      <stop offset="50%" stop-color="#87f09e"/>
+      <stop offset="100%" stop-color="#5adc78"/>
+    </linearGradient>
+    <linearGradient id="ctaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2d8ef0"/>
+      <stop offset="100%" stop-color="#25b86a"/>
+    </linearGradient>
+    <filter id="softGlowBlue" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softGlowGreen" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Card Background -->
+  <rect x="0" y="0" width="800" height="420" rx="18" fill="url(#cardBg)"/>
+  <rect x="0" y="0" width="800" height="420" rx="18" fill="url(#glowBlue)"/>
+  <rect x="0" y="0" width="800" height="420" rx="18" fill="url(#glowGreen)"/>
+  <rect x="1" y="1" width="798" height="418" rx="17" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+
+  <!-- Gauge Group (centered at 230, 210) -->
+  <g>
+    <!-- Outer Download Track (270 deg clockwise from 7:30 to 4:30) -->
+    <path d="M 118.28 321.72 A 158 158 0 1 1 341.72 321.72"
+          fill="none" stroke="rgba(255,255,255,0.075)" stroke-width="27" stroke-linecap="butt"/>
+    <!-- Outer Download Fill (34.2 / 70 Mbps) -->
+    <path d="M 118.28 321.72 A 158 158 0 0 1 221.45 52.24"
+          fill="none" stroke="url(#dlFlow)" stroke-width="27" stroke-linecap="butt" filter="url(#softGlowBlue)"/>
+
+    <!-- Middle Upload Track -->
+    <path d="M 141.61 298.39 A 125 125 0 1 1 318.39 298.39"
+          fill="none" stroke="rgba(255,255,255,0.075)" stroke-width="21.6" stroke-linecap="butt"/>
+    <!-- Middle Upload Fill (18.4 / 70 Mbps) -->
+    <path d="M 141.61 298.39 A 125 125 0 0 1 117.65 155.20"
+          fill="none" stroke="url(#ulFlow)" stroke-width="21.6" stroke-linecap="butt" filter="url(#softGlowGreen)"/>
+
+    <!-- Center Disc -->
+    <circle cx="230" cy="210" r="97" fill="url(#centerDisc)" stroke="rgba(255,255,255,0.11)" stroke-width="1"/>
+
+    <!-- Center Typography -->
+    <text x="230" y="166" text-anchor="middle" fill="#b4b9c3" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="1.6">UTILIZATION</text>
+    <text x="230" y="218" text-anchor="middle" fill="#f0f2f5" font-family="Segoe UI, Arial, sans-serif" font-size="54" font-weight="700">38%</text>
+    <text x="230" y="246" text-anchor="middle" fill="#6ee68c" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600">GOOD</text>
+    <text x="158" y="272" text-anchor="start" fill="#3caaff" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">&#8595; 34.2 Mbps</text>
+    <text x="302" y="272" text-anchor="end" fill="#5adc78" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">&#8593; 18.4 Mbps</text>
+  </g>
+
+  <!-- Right Side Info & Interactive Demo CTA -->
+  <g transform="translate(435, 62)">
+    <rect x="0" y="0" width="166" height="24" rx="12" fill="rgba(60,170,255,0.14)" stroke="rgba(60,170,255,0.35)"/>
+    <text x="83" y="16" text-anchor="middle" fill="#70c2ff" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.8">INTERACTIVE WEB DEMO</text>
+
+    <text x="0" y="64" fill="#eef1f6" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700">wifi-meter-widget</text>
+    <text x="0" y="92" fill="#98a2b3" font-family="Segoe UI, Arial, sans-serif" font-size="14">VU-inspired circular desktop network gauge</text>
+
+    <!-- Feature rows -->
+    <g transform="translate(0, 122)">
+      <circle cx="7" cy="5" r="5" fill="#3caaff"/>
+      <text x="22" y="9" fill="#d8e0ec" font-family="Segoe UI, Arial, sans-serif" font-size="13.5">Outer Ring: Download speed (0&#8211;70 Mbps)</text>
+
+      <circle cx="7" cy="35" r="5" fill="#5adc78"/>
+      <text x="22" y="39" fill="#d8e0ec" font-family="Segoe UI, Arial, sans-serif" font-size="13.5">Middle Ring: Upload speed (0&#8211;70 Mbps)</text>
+
+      <circle cx="7" cy="65" r="5" fill="#6ee68c"/>
+      <text x="22" y="69" fill="#d8e0ec" font-family="Segoe UI, Arial, sans-serif" font-size="13.5">Center Disc: Utilization (80% cap) &amp; Status</text>
+
+      <circle cx="7" cy="95" r="5" fill="#98a2b3"/>
+      <text x="22" y="99" fill="#d8e0ec" font-family="Segoe UI, Arial, sans-serif" font-size="13.5">Drag, trigger bursts, &amp; test traffic presets</text>
+    </g>
+
+    <!-- Button -->
+    <g transform="translate(0, 250)">
+      <rect x="0" y="0" width="232" height="42" rx="10" fill="url(#ctaGrad)"/>
+      <text x="116" y="26" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Launch Live Interactive Demo &#8594;</text>
+    </g>
+  </g>
+</svg>
